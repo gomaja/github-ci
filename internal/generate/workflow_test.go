@@ -604,7 +604,7 @@ func TestDeepWorkflowContract(t *testing.T) {
 		"go-plan.json", "github-ci-deep-plan", "scripts/run-deep-go.sh\" portability",
 		"scripts/run-deep-go.sh\" fuzz-benchmark", "scripts/run-deep-go.sh\" mutation-context",
 		"gitleaks git", "go mod edit -json", `go list -m -u -json "${dependencies[@]}"`,
-		"1.27.0", "1.26.7", "ubuntu-latest", "macos-latest", "windows-latest",
+		"1.27.0", "1.26.7",
 	} {
 		if !strings.Contains(text, required) {
 			t.Errorf("deep workflow is missing %q", required)
@@ -630,6 +630,13 @@ func TestDeepWorkflowContract(t *testing.T) {
 		t.Errorf("deep inputs = %#v, want config-path and fuzz-time", inputs)
 	}
 	jobs := mapping(t, workflow["jobs"], "deep jobs")
+	portability := mapping(t, jobs["portability"], "deep portability")
+	strategy := mapping(t, portability["strategy"], "portability strategy")
+	matrix := mapping(t, strategy["matrix"], "portability matrix")
+	runners := sequence(t, matrix["os"], "portability runners")
+	if !slices.Equal(runners, []any{"ubuntu-latest", "windows-latest"}) {
+		t.Errorf("portability runners = %v, want ubuntu-latest and windows-latest", runners)
+	}
 	if _, exists := jobs["services"]; exists {
 		t.Error("deep workflow still defines a central services job")
 	}

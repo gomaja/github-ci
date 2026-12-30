@@ -81,8 +81,8 @@ triage while their original tool identities and evidence remain intact.
 
 ## Deep Assurance
 
-The weekly deep workflow runs every configured module on Linux, macOS, and
-Windows against the current and previous Go releases. It also runs every fuzz
+The weekly deep workflow runs every configured module on Linux and Windows
+against the current and previous Go releases. It also runs every fuzz
 target separately, benchmarks the configured package scope, requires Gremlins
 mutation testing at 100 percent efficacy and mutant coverage, scans full Git
 history with Gitleaks, and checks direct dependency freshness.

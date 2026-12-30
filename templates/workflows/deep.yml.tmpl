@@ -84,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         go-version: ["[% .Policy.GoVersions.Current %]", "[% .Policy.GoVersions.Previous %]"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
